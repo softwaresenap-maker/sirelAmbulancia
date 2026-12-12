@@ -1,0 +1,9 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# DTOs de la API externa deserializados por Gson (Retrofit) mediante reflexión.
+-keep class me.edu.unab.sirelambulancias.data.remote.RemisionesResponse { <fields>; <init>(...); }
+-keep class me.edu.unab.sirelambulancias.data.remote.RemisionDto { <fields>; <init>(...); }

@@ -1,0 +1,38 @@
+package me.edu.unab.sirelambulancias.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Paleta del diseño "CRUE Córdoba" (Stitch)
+val CruePrimary = Color(0xFF00355F)
+val CruePrimaryContainer = Color(0xFF0F4C81)
+val CrueSecondary = Color(0xFF4F6076)
+val CrueSecondaryContainer = Color(0xFFD2E4FF)
+val CrueOnSecondaryContainer = Color(0xFF001C37)
+val CrueTertiary = Color(0xFF6F3800)
+val CrueTertiaryContainer = Color(0xFFFFDCC4)
+val CrueOnTertiaryContainer = Color(0xFF2F1400)
+val CrueError = Color(0xFFBA1A1A)
+val CrueErrorContainer = Color(0xFFFFDAD6)
+val CrueOnErrorContainer = Color(0xFF93000A)
+val CrueBackground = Color(0xFFF9F9FE)
+val CrueOnSurface = Color(0xFF191C1F)
+val CrueSurfaceDim = Color(0xFFD9DADF)
+val CrueSurfaceContainerLowest = Color(0xFFFFFFFF)
+val CrueSurfaceContainerLow = Color(0xFFF3F3F8)
+val CrueSurfaceContainer = Color(0xFFEDEDF3)
+val CrueSurfaceContainerHigh = Color(0xFFE7E8ED)
+val CrueSurfaceContainerHighest = Color(0xFFE2E2E7)
+val CrueSurfaceVariant = Color(0xFFDEE2ED)
+val CrueOnSurfaceVariant = Color(0xFF42474F)
+val CrueOutline = Color(0xFF727780)
+val CrueOutlineVariant = Color(0xFFC2C7D1)
+val CrueInverseSurface = Color(0xFF2E3034)
+val CrueInverseOnSurface = Color(0xFFF0F0F5)
+
+// Colores de estado
+val CrueSuccess = Color(0xFF0F766E)
+val CrueSuccessContainer = Color(0xFFCCFBF1)
+val CrueOnSuccessContainer = Color(0xFF115E59)
+val CrueWarning = Color(0xFFB45309)
+val CrueWarningContainer = Color(0xFFFEF3C7)
+val CrueOnWarningContainer = Color(0xFF78350F)

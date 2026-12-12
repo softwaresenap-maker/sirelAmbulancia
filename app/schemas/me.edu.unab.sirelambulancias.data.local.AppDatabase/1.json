@@ -1,0 +1,157 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "370e997b70caf087194adc2761b5c5e1",
+    "entities": [
+      {
+        "tableName": "remisiones",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `fecha_remi` TEXT NOT NULL, `nombres_completos` TEXT NOT NULL, `apellidos_completos` TEXT NOT NULL, `institucion_solicitante` TEXT NOT NULL, `institucion_acepta` TEXT NOT NULL, `estado` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaRemi",
+            "columnName": "fecha_remi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombresCompletos",
+            "columnName": "nombres_completos",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apellidosCompletos",
+            "columnName": "apellidos_completos",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "institucionSolicitante",
+            "columnName": "institucion_solicitante",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "institucionAcepta",
+            "columnName": "institucion_acepta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "traslados",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `remision_id` INTEGER NOT NULL, `fecha_hora_salida` INTEGER NOT NULL, `fecha_hora_llegada` INTEGER, `tiempo_recorrido_min` INTEGER, `distancia_recorrida_km` REAL, `punto_a_lat` REAL NOT NULL, `punto_a_lng` REAL NOT NULL, `punto_b_lat` REAL, `punto_b_lng` REAL, `ruta` TEXT NOT NULL, `sincronizado_nube` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remisionId",
+            "columnName": "remision_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaHoraSalida",
+            "columnName": "fecha_hora_salida",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaHoraLlegada",
+            "columnName": "fecha_hora_llegada",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tiempoRecorridoMin",
+            "columnName": "tiempo_recorrido_min",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "distanciaRecorridaKm",
+            "columnName": "distancia_recorrida_km",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "puntoALat",
+            "columnName": "punto_a_lat",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "puntoALng",
+            "columnName": "punto_a_lng",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "puntoBLat",
+            "columnName": "punto_b_lat",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "puntoBLng",
+            "columnName": "punto_b_lng",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "ruta",
+            "columnName": "ruta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sincronizadoNube",
+            "columnName": "sincronizado_nube",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_traslados_remision_id",
+            "unique": true,
+            "columnNames": [
+              "remision_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_traslados_remision_id` ON `${TABLE_NAME}` (`remision_id`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '370e997b70caf087194adc2761b5c5e1')"
+    ]
+  }
+}
